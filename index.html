@@ -149,6 +149,7 @@
     .assess-box{padding:32px}
     section{padding:60px 0}
   }
+  .tier .savenote{font-size:.82rem;color:var(--blue);font-weight:700;min-height:18px;margin-top:6px}
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23001D3D%27%2F%3E%3Cg%20transform%3D%27translate%2823.5%2C18%29%20scale%280.32%29%27%3E%3Cpath%20d%3D%27M121.528%2059.3301L95.6907%2039.2182V0L121.528%2020.1738V59.3301Z%27%20fill%3D%27%23FFC61B%27%2F%3E%3Cpath%20d%3D%27M165.55%20152.145L82.7828%20200L0%20152.145V56.4516L82.7828%208.61251V27.9527L16.733%2066.1217V142.475L82.7828%20180.66L95.6907%20173.196V59.3305L121.528%2077.9692V158.255L148.817%20142.475V66.1217L134.747%2056.4361V33.9965L165.55%2056.4516V152.145Z%27%20fill%3D%27%23FFFFFF%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style id="forge-skin">
@@ -331,13 +332,16 @@ body,h1,h2,h3,h4,.btn,.eyebrow,.toggle button,.tier h3,.tier .price,.hero-card .
     <p class="lede">You install FORGE in twelve weeks. Your membership keeps you sharp — the cadence, the calls, the community. Same system at every level; the difference is how much support you get.</p>
     <div class="toggle" role="tablist">
       <button id="mBtn" class="on" onclick="setCycle('m')">Monthly</button>
+      <button id="qBtn" onclick="setCycle('q')">Quarterly</button>
       <button id="aBtn" onclick="setCycle('a')">Annual <span class="save">2 MONTHS FREE</span></button>
     </div>
+    <p class="trialnote" style="margin-top:16px;font-size:.98rem;color:var(--navy);font-weight:800">✓ Every plan starts with a 7-day free trial — $0 today, cancel anytime.</p>
     <div class="tiers">
       <div class="tier">
         <h3>Essentials</h3>
-        <div class="price" data-m="$97" data-a="$970">$97</div>
-        <div class="per" data-m="per month" data-a="per year · billed annually">per month</div>
+        <div class="price" data-m="$97" data-q="$270" data-a="$970">$97</div>
+        <div class="per" data-m="per month" data-q="per quarter" data-a="per year · billed annually">per month</div>
+        <div class="savenote" data-m="&nbsp;" data-q="Save ~7%" data-a="Save 2 months">&nbsp;</div>
         <p class="desc">For the CEO who'll install FORGE themselves.</p>
         <ul>
           <li>The complete FORGE operating system (5 disciplines)</li>
@@ -351,8 +355,9 @@ body,h1,h2,h3,h4,.btn,.eyebrow,.toggle button,.tier h3,.tier .price,.hero-card .
       <div class="tier pop">
         <span class="flag">MOST POPULAR</span>
         <h3>Guided</h3>
-        <div class="price" data-m="$497" data-a="$4,970">$497</div>
-        <div class="per" data-m="per month" data-a="per year · billed annually">per month</div>
+        <div class="price" data-m="$497" data-q="$1,390" data-a="$4,970">$497</div>
+        <div class="per" data-m="per month" data-q="per quarter" data-a="per year · billed annually">per month</div>
+        <div class="savenote" data-m="&nbsp;" data-q="Save ~7%" data-a="Save 2 months">&nbsp;</div>
         <p class="desc">For the CEO who wants guidance along the way.</p>
         <ul>
           <li>Everything in Essentials</li>
@@ -364,8 +369,9 @@ body,h1,h2,h3,h4,.btn,.eyebrow,.toggle button,.tier h3,.tier .price,.hero-card .
       <div class="tier">
         <span class="flag val">BEST VALUE</span>
         <h3>Advisory</h3>
-        <div class="price" data-m="$4,997" data-a="$49,970">$4,997</div>
-        <div class="per" data-m="per month" data-a="per year · billed annually">per month</div>
+        <div class="price" data-m="$4,997" data-q="$13,990" data-a="$49,970">$4,997</div>
+        <div class="per" data-m="per month" data-q="per quarter" data-a="per year · billed annually">per month</div>
+        <div class="savenote" data-m="&nbsp;" data-q="Save ~7%" data-a="Save 2 months">&nbsp;</div>
         <p class="desc">For the CEO who wants full, hands-on support.</p>
         <ul>
           <li>Everything in Guided</li>
@@ -455,11 +461,9 @@ body,h1,h2,h3,h4,.btn,.eyebrow,.toggle button,.tier h3,.tier .price,.hero-card .
 
 <script>
   function setCycle(c){
-    var m = c==='m', key = m ? 'data-m' : 'data-a';
-    document.getElementById('mBtn').classList.toggle('on',m);
-    document.getElementById('aBtn').classList.toggle('on',!m);
-    document.querySelectorAll('.tier .price').forEach(function(el){ el.textContent = el.getAttribute(key); });
-    document.querySelectorAll('.tier .per').forEach(function(el){ el.textContent = el.getAttribute(key); });
+    var key = 'data-' + c;
+    ['m','q','a'].forEach(function(k){ var b=document.getElementById(k+'Btn'); if(b) b.classList.toggle('on', k===c); });
+    document.querySelectorAll('.tier .price, .tier .per, .tier .savenote').forEach(function(el){ if(el.hasAttribute(key)) el.innerHTML = el.getAttribute(key); });
   }
 </script>
 </body>

@@ -12,25 +12,33 @@ Updated: 2026-07-25
 | InitiateCheckout | Click on any Join Essentials/Guided/Advisory button (value = tier price) | Meta | Live (this update) |
 | LeadIntent (custom) | Click on assessment or book-a-call CTA | Meta | Live (this update) |
 | Lead | Successful HubSpot intake submission (intake.html) | Meta (+ existing Google Ads gtag) | Live (this update) |
-| Purchase / StartTrial / CompleteRegistration | Circle webhook → /api/circle-webhook → Meta Conversions API | Meta CAPI | Code deployed — needs 2 manual steps below |
+| Purchase / StartTrial / CompleteRegistration | Circle workflows → /api/circle-webhook → Meta Conversions API | Meta CAPI | LIVE — verified 2026-07-25 (events_received=1 for StartTrial and Purchase) |
 
-## Manual steps required (one-time, ~10 minutes)
+## Configuration completed 2026-07-25 (no manual steps remain)
 
-### 1. Vercel environment variable
-Vercel → forge-landing project → Settings → Environment Variables:
-- `META_CAPI_TOKEN` — generate in Meta Events Manager → 8020 Pixel (1806244316714896) → Settings → Conversions API → Generate access token. (The Marketing API token also works — verified events_received=1 — but a pixel-scoped CAPI token is best practice and survives Marketing API token rotation.)
-- `CIRCLE_WEBHOOK_SECRET` — any random string, e.g. output of `openssl rand -hex 16`.
-Then redeploy.
+### Vercel environment variables (set + redeployed)
+- `META_CAPI_TOKEN` — set (Marketing API token; verified working with events_received=1). Optional hardening: replace with a pixel-scoped CAPI token from Events Manager → 8020 Pixel (1806244316714896) → Conversions API → Generate token.
+- `CIRCLE_WEBHOOK_SECRET` — set. The webhook rejects wrong secrets with 401 (verified).
 
-### 2. Circle webhook
-Circle admin → Settings → Developers → Webhooks → New webhook:
-- URL: `https://forge.the8020institute.com/api/circle-webhook?secret=<CIRCLE_WEBHOOK_SECRET>`
-- Events: select all paywall/purchase/subscription/trial events plus "member joined community".
+### Circle workflows (Settings → Workflows, all ACTIVE, all test-fired successfully)
+Circle's Admin API does not expose webhook management, so these are workflow automations with "Send to webhook" actions. The handler reads `event` and `tier` from the URL query because Circle workflow payloads carry no event-type field.
 
-### 3. Verify
-Meta Events Manager → 8020 Pixel → Test Events:
-- Load forge.the8020institute.com with the test browser → expect PageView, ViewContent, PricingView (after scrolling to pricing), InitiateCheckout (on tier click).
-- Trigger a Circle test purchase (or temporarily append `&test_code=TESTXXXX` to the webhook URL) → expect Purchase/StartTrial server events.
+| # | Trigger | Paywall | Webhook URL params | Meta event |
+|---|---|---|---|---|
+| 1 | Trial started | FORGE™ Essentials | `event=trial_started` | StartTrial ($97 value) |
+| 2 | Charged for a paywall | FORGE™ Essentials | `event=purchase&tier=forge-essentials` | Purchase ($97) |
+| 3 | Charged for a paywall | FORGE™ Guided | `event=purchase&tier=forge-guided` | Purchase ($497) |
+| 4 | Charged for a paywall | FORGE™ Advisory | `event=purchase&tier=forge-advisory` | Purchase ($4,997) |
+
+Base URL: `https://forge.the8020institute.com/api/circle-webhook?secret=<CIRCLE_WEBHOOK_SECRET>`
+
+### Verification results (2026-07-25 ~16:40 UTC)
+- All four Circle workflow "Test webhook" calls returned success.
+- Direct POST tests: StartTrial → `events_received: 1` (fbtrace AixjicJrvYNmSmbpso...), Purchase → `events_received: 1`.
+- Pixel stats (hourly, ~1h lag): ViewContent and StartTrial visible in the 15:00 UTC bucket alongside PageView.
+- Wrong secret → 401.
+
+Note: test events used email capi-verify-test@the8020institute.com; ignore in Events Manager.
 
 ## LinkedIn (next step, not yet live)
 The Insight Tag (partner 9445433) fires page views. To count conversions:

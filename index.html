@@ -38,6 +38,21 @@
   .btn-ghost.light{color:#fff;border-color:rgba(255,255,255,.5)}
   .btn-ghost:hover{background:var(--navy);color:#fff}
   section{padding:86px 0}
+  .leadmag{background:var(--mist);padding:70px 0}
+  .lm-card{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:48px;box-shadow:0 18px 50px rgba(0,29,61,.08)}
+  .lm-ticks{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .lm-ticks li{padding-left:26px;position:relative;color:var(--charcoal);font-weight:500}
+  .lm-ticks li:before{content:"\2713";position:absolute;left:0;color:var(--gold);font-weight:900}
+  .lm-form{align-self:center}
+  .lm-form label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin:14px 0 6px}
+  .lm-form input{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font);font-size:1rem;background:#fff}
+  .lm-form input:focus{outline:none;border-color:var(--blue)}
+  .lm-form button{margin-top:18px}
+  .lm-note{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}
+  .lm-status{font-size:.92rem;font-weight:700;margin-top:10px;text-align:center;color:var(--navy)}
+  .lm-status.ok{color:#0B7A3B}
+  .lm-status.err{color:#B00020}
+  @media(max-width:860px){.lm-card{grid-template-columns:1fr;padding:32px 24px;gap:24px}}
   .center{text-align:center}
   .lede{font-size:1.18rem;color:var(--muted);max-width:720px;margin:18px auto 0}
   header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -236,7 +251,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
       <a href="#who">Who It's For</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-gold nav-cta" href="#pricing">Get Instant Access</a>
+      <a class="btn btn-gold nav-cta" href="#pricing">Start Free 7-Day Trial</a>
     </nav>
   </div>
 </header>
@@ -245,10 +260,10 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow gold">The 80/20 CEO Operating System</span>
-      <h1>Earn the Right to Grow. <span class="hl">Build the Business You Set Out to Build.</span></h1>
+      <h1>The Operating System Behind $3B+ in Shareholder Value — <span class="hl">Installed in 12 Weeks.</span></h1>
       <p class="sub">You created a company — and somewhere along the way it became a job. FORGE is the 12-week system that turns the business you have into the business you meant to build: real processes, a real team, a real plan that runs without you in every room.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#pricing">Get Instant Access</a>
+        <a class="btn btn-gold" href="#pricing">Start Free 7-Day Trial</a>
         <a class="btn btn-ghost light" href="#framework">See the Disciplines</a>
       </div>
       <ul class="ticks">
@@ -453,13 +468,41 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   </div>
 </section>
 
+<section class="leadmag" id="scorecard">
+  <div class="wrap">
+    <div class="lm-card">
+      <div class="lm-copy">
+        <span class="eyebrow">Not ready to start the trial?</span>
+        <h2 style="font-size:2rem;color:var(--navy);margin-top:10px">Get the FORGE CEO Scorecard — Free</h2>
+        <p style="color:var(--muted);margin-top:12px;font-size:1.08rem">Ten questions. Five minutes. Find out whether your company runs on a system — or on you. The same diagnostic every FORGE member completes in Week 1.</p>
+        <ul class="lm-ticks">
+          <li>Score yourself across all five disciplines: Focus, Objective, Roadmap, Govern, Execute</li>
+          <li>See the exact pattern behind low scores — and where to start</li>
+          <li>Instant PDF download, no call required</li>
+        </ul>
+      </div>
+      <div class="lm-form">
+        <form id="scorecardForm" novalidate>
+          <label for="lmName">First name</label>
+          <input type="text" id="lmName" name="firstname" autocomplete="given-name" placeholder="First name">
+          <label for="lmEmail">Work email</label>
+          <input type="email" id="lmEmail" name="email" autocomplete="email" placeholder="you@company.com" required>
+          <button type="submit" class="btn btn-navy" id="lmSubmit" style="width:100%">Send Me the Scorecard</button>
+          <p class="lm-note">Instant download. We'll also send it to your inbox. No spam — unsubscribe anytime.</p>
+          <p id="lmStatus" class="lm-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <span class="eyebrow gold">Earn the right to grow</span>
     <h2>This Is the Build of Your Career. Don't Wing It.</h2>
     <p class="lede" style="color:#bcd0e6">Ready? Join today and start building. Not sure what's right for you, or want to talk it through? Book a call and we'll point you to the right level.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="#pricing">Get Instant Access</a>
+      <a class="btn btn-gold" href="#pricing">Start Free 7-Day Trial</a>
       <a class="btn btn-ghost light" href="https://app.iclosed.io/e/The8020institute/forge">Book a Call</a>
     </div>
   </div>
@@ -541,6 +584,43 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
       if (window.fbq) fbq('trackCustom','LeadIntent',{content_name:name,content_category:'FORGE'});
     });
   });
+
+  // 4. Scorecard lead magnet: HubSpot submit -> Meta Lead -> instant PDF download
+  var lmForm = document.getElementById('scorecardForm');
+  if (lmForm){
+    lmForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var email = (document.getElementById('lmEmail').value||'').trim();
+      var fname = (document.getElementById('lmName').value||'').trim();
+      var status = document.getElementById('lmStatus');
+      var btn = document.getElementById('lmSubmit');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        status.textContent = 'Enter a valid email address.';
+        status.className = 'lm-status err';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Sending\u2026';
+      var fields = [{name:'email', value:email}];
+      if (fname) fields.push({name:'firstname', value:fname});
+      fetch('https://api.hsforms.com/submissions/v3/integration/submit/50279359/e2c63a51-5a04-4a39-b0d3-6f48e0fa9f4b',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({fields:fields, context:{pageUri:location.href, pageName:'FORGE Scorecard Lead Magnet'}})
+      }).then(function(r){
+        if (window.fbq) fbq('track','Lead',{content_name:'FORGE CEO Scorecard',content_category:'FORGE'});
+        status.textContent = r.ok ? 'Done \u2014 your download is starting. Check your inbox too.' : 'Your download is starting.';
+        status.className = 'lm-status ok';
+      }).catch(function(){
+        status.textContent = 'Your download is starting.';
+        status.className = 'lm-status ok';
+      }).finally(function(){
+        btn.disabled = false; btn.textContent = 'Send Me the Scorecard';
+        var a = document.createElement('a');
+        a.href = '/assets/FORGE-CEO-Scorecard.pdf';
+        a.download = 'FORGE-CEO-Scorecard.pdf';
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    });
+  }
 })();
 </script>
 </body>

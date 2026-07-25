@@ -46,7 +46,9 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const eventType = body.event || body.type || 'unknown';
+    // Circle Workflow webhooks don't carry a named event field — we encode it in the URL
+    // (?event=trial_started). Fall back to body fields for other webhook sources.
+    const eventType = req.query.event || body.event || body.type || 'unknown';
     const data = body.data || body.payload || body;
 
     // Extract member/purchase details defensively across Circle webhook shapes
@@ -56,9 +58,19 @@ export default async function handler(req, res) {
     const paywall = data.paywall || data.subscription || data.purchase || {};
     const slugSource = JSON.stringify(data).toLowerCase();
 
-    let tier = 'forge-essentials';
-    for (const key of Object.keys(TIER_VALUES)) {
-      if (slugSource.includes(key)) { tier = key; break; }
+    let tier = null;
+    const queryTier = String(req.query.tier || '').toLowerCase();
+    if (TIER_VALUES[queryTier]) tier = queryTier;
+    if (!tier) {
+      for (const key of Object.keys(TIER_VALUES)) {
+        if (slugSource.includes(key)) { tier = key; break; }
+      }
+    }
+    if (!tier) {
+      // Circle payload uses display names like "FORGE™ Guided"
+      if (slugSource.includes('guided')) tier = 'forge-guided';
+      else if (slugSource.includes('advisory')) tier = 'forge-advisory';
+      else tier = 'forge-essentials';
     }
     const value = Number(paywall.amount || paywall.price || TIER_VALUES[tier] || 0);
 

@@ -844,7 +844,11 @@ function submitToHubSpot(){
       let r=await post(fields);
       if(!r.ok){ r=await post(fields.filter(f=>f.name!=='forge_fit_band')); } // property may not exist yet — retry clean
       status.textContent = r.ok ? 'Your results are saved and on their way to Bill.' : 'Saved locally — if you don’t hear back in 2 business days, email bill@the8020institute.com.';
-      if(r.ok){ status.classList.add('ok'); if(typeof gtag==='function'){ gtag('event','conversion',{'send_to':'AW-18034811578/IT5WCOiY2cQcELrF1ZdD','value':100,'currency':'USD'}); } }
+      if(r.ok){
+        status.classList.add('ok');
+        if(typeof gtag==='function'){ gtag('event','conversion',{'send_to':'AW-18034811578/IT5WCOiY2cQcELrF1ZdD','value':100,'currency':'USD'}); }
+        if(typeof fbq==='function'){ fbq('track','Lead',{content_name:'FORGE Assessment Completed',content_category:'FORGE',value:100,currency:'USD'}); }
+      }
     }catch(e){ status.textContent='Saved locally — email bill@the8020institute.com if you don’t hear back.'; }
   })();
 }

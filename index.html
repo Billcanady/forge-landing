@@ -202,6 +202,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1806244316714896');
 fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'FORGE Landing Page',content_category:'FORGE'});
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1806244316714896&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
@@ -497,6 +498,50 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     ['m','q','a'].forEach(function(k){ var b=document.getElementById(k+'Btn'); if(b) b.classList.toggle('on', k===c); });
     document.querySelectorAll('.tier .price, .tier .per, .tier .savenote').forEach(function(el){ if(el.hasAttribute(key)) el.innerHTML = el.getAttribute(key); });
   }
+</script>
+<!-- FORGE Conversion Event Tracking -->
+<script>
+(function(){
+  var TIERS = {
+    'forge-essentials': {name:'FORGE Essentials', value:97},
+    'forge-guided':     {name:'FORGE Guided',     value:497},
+    'forge-advisory':   {name:'FORGE Advisory',   value:4997}
+  };
+
+  // 1. InitiateCheckout on any Circle checkout CTA click (fires before navigation)
+  document.querySelectorAll('a[href*="community.the8020institute.com/checkout"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var m = (a.getAttribute('href')||'').match(/checkout\/(forge-[a-z]+)/);
+      var tier = m && TIERS[m[1]] ? TIERS[m[1]] : {name:'FORGE', value:0};
+      if (window.fbq) fbq('track','InitiateCheckout',{content_name:tier.name,content_category:'FORGE',value:tier.value,currency:'USD'});
+      // LinkedIn: create a click-based conversion rule in Campaign Manager, then add here:
+      // if (window.lintrk) lintrk('track',{conversion_id: YOUR_CONVERSION_ID});
+    });
+  });
+
+  // 2. PricingView custom event when #pricing enters viewport (once per session)
+  var pricing = document.getElementById('pricing');
+  if (pricing && 'IntersectionObserver' in window){
+    var fired = false;
+    new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if (e.isIntersecting && !fired){
+          fired = true;
+          if (window.fbq) fbq('trackCustom','PricingView',{content_category:'FORGE'});
+          obs.disconnect();
+        }
+      });
+    },{threshold:0.3}).observe(pricing);
+  }
+
+  // 3. LeadIntent on assessment / book-a-call CTA clicks
+  document.querySelectorAll('a[href*="intake"], a[href*="iclosed.io"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var name = (a.href.indexOf('iclosed') > -1) ? 'Book a Call' : 'Assessment';
+      if (window.fbq) fbq('trackCustom','LeadIntent',{content_name:name,content_category:'FORGE'});
+    });
+  });
+})();
 </script>
 </body>
 </html>

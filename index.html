@@ -351,8 +351,8 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <div class="wrap">
     <div class="sb-in">
       <div class="sb-copy">
-        <h3>Does your company run on a system — or on you?</h3>
-        <p>Ten questions. Five minutes. The same Week&nbsp;1 diagnostic every FORGE member completes — free, instant PDF.</p>
+        <h3>Find out why the company still needs you in every room.</h3>
+        <p>Ten questions expose exactly where your business runs on <em>you</em> instead of a system — and which of the five disciplines is leaking growth. Nine out of ten operators score in the danger zone. Five minutes, free, instant PDF.</p>
       </div>
       <form id="scorecardFormTop" class="sb-form" novalidate>
         <input type="email" id="lmEmailTop" name="email" autocomplete="email" placeholder="Work email" required aria-label="Work email">
@@ -509,12 +509,12 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <div class="lm-card">
       <div class="lm-copy">
         <span class="eyebrow">Not ready to start the trial?</span>
-        <h2 style="font-size:2rem;color:var(--navy);margin-top:10px">Get the FORGE CEO Scorecard — Free</h2>
-        <p style="color:var(--muted);margin-top:12px;font-size:1.08rem">Ten questions. Five minutes. Find out whether your company runs on a system — or on you. The same diagnostic every FORGE member completes in Week 1.</p>
+        <h2 style="font-size:2rem;color:var(--navy);margin-top:10px">How Much of Your Company Actually Runs Without You?</h2>
+        <p style="color:var(--muted);margin-top:12px;font-size:1.08rem">Most CEOs guess. The FORGE CEO Scorecard tells you — in ten questions and five minutes. It's the same Week 1 diagnostic every FORGE member completes, and it puts a number on the thing you can feel but can't name: how much of the business still routes through you.</p>
         <ul class="lm-ticks">
-          <li>Score yourself across all five disciplines: Focus, Objective, Roadmap, Govern, Execute</li>
-          <li>See the exact pattern behind low scores — and where to start</li>
-          <li>Instant PDF download, no call required</li>
+          <li>Get your score, 10–50 — above 40 means the system is installed; below 25 means the business runs on your personal bandwidth</li>
+          <li>See which of the five disciplines is leaking growth — and the one to fix first</li>
+          <li>Instant PDF, free, no call — score yourself in one sitting</li>
         </ul>
       </div>
       <div class="lm-form">
@@ -643,11 +643,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
       }).catch(function(){
         status.textContent = 'Your download is starting.';
       }).finally(function(){
-        btn.disabled = false; btn.textContent = 'Get the Free Scorecard';
-        var a = document.createElement('a');
-        a.href = '/assets/FORGE-CEO-Scorecard.pdf';
-        a.download = 'FORGE-CEO-Scorecard.pdf';
-        document.body.appendChild(a); a.click(); a.remove();
+        window.location.href = '/scorecard-thanks.html';
       });
     });
   }
@@ -701,11 +697,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
         status.textContent = 'Your download is starting.';
         status.className = 'lm-status ok';
       }).finally(function(){
-        btn.disabled = false; btn.textContent = 'Send Me the Scorecard';
-        var a = document.createElement('a');
-        a.href = '/assets/FORGE-CEO-Scorecard.pdf';
-        a.download = 'FORGE-CEO-Scorecard.pdf';
-        document.body.appendChild(a); a.click(); a.remove();
+        window.location.href = '/scorecard-thanks.html';
       });
     });
   }

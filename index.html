@@ -71,6 +71,8 @@
   .hero h1 .hl{color:var(--gold)}
   .hero p.sub{font-size:1.24rem;color:#cfe0f2;max-width:560px}
   .hero .cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .hero .bridge{margin-top:14px;font-size:.95rem;color:#9fb8d4;font-weight:600}
+  .hero .bridge em{color:var(--gold);font-style:italic}
   .hero ul.ticks{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:11px}
   .hero ul.ticks li{display:flex;gap:11px;align-items:flex-start;color:#dbe7f4;font-weight:600}
   .hero ul.ticks li b{color:var(--gold);font-size:1.1rem;line-height:1.2}
@@ -165,6 +167,23 @@
     section{padding:60px 0}
   }
   .tier .savenote{font-size:.82rem;color:var(--blue);font-weight:700;min-height:18px;margin-top:6px}
+  /* Mid-page scorecard capture bar */
+  .scorebar{background:var(--hex) repeat,linear-gradient(160deg,#001D3D 0%,#00152C 100%);color:#fff;padding:44px 0;position:relative;overflow:hidden}
+  .scorebar:before{content:"";position:absolute;left:-8%;bottom:-40%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,198,27,.16),transparent 65%);pointer-events:none}
+  .sb-in{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;position:relative;z-index:2}
+  .sb-copy h3{font-size:1.5rem;color:#fff}
+  .sb-copy p{color:#c6d6e8;margin-top:8px;font-size:.98rem}
+  .sb-form{display:flex;gap:10px;flex-wrap:wrap}
+  .sb-form input{flex:1;min-width:220px;padding:14px 18px;border:1.5px solid rgba(255,255,255,.25);border-radius:100px;font-family:var(--font);font-size:1rem;background:rgba(255,255,255,.08);color:#fff}
+  .sb-form input::placeholder{color:#8fa8c4}
+  .sb-form input:focus{outline:none;border-color:var(--gold)}
+  .sb-status{font-size:.9rem;font-weight:700;margin-top:10px;color:var(--gold);position:relative;z-index:2}
+  @media(max-width:900px){.sb-in{grid-template-columns:1fr}}
+  /* Ember sparks — ad-to-page continuity (hero + final CTA only) */
+  .ember-field{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .ember{position:absolute;bottom:-6px;border-radius:50%;background:radial-gradient(circle,#FFD75E 0%,rgba(255,198,27,.85) 45%,transparent 70%);opacity:0;animation:emberRise linear infinite}
+  @keyframes emberRise{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}8%{opacity:.85}55%{opacity:.5}100%{transform:translateY(-110vh) translateX(24px) scale(.45);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.ember{display:none}}
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23001D3D%27%2F%3E%3Cg%20transform%3D%27translate%2823.5%2C18%29%20scale%280.32%29%27%3E%3Cpath%20d%3D%27M121.528%2059.3301L95.6907%2039.2182V0L121.528%2020.1738V59.3301Z%27%20fill%3D%27%23FFC61B%27%2F%3E%3Cpath%20d%3D%27M165.55%20152.145L82.7828%20200L0%20152.145V56.4516L82.7828%208.61251V27.9527L16.733%2066.1217V142.475L82.7828%20180.66L95.6907%20173.196V59.3305L121.528%2077.9692V158.255L148.817%20142.475V66.1217L134.747%2056.4361V33.9965L165.55%2056.4516V152.145Z%27%20fill%3D%27%23FFFFFF%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style id="forge-skin">
@@ -266,6 +285,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
         <a class="btn btn-gold" href="#pricing">Start Free 7-Day Trial</a>
         <a class="btn btn-ghost light" href="#framework">See the Disciplines</a>
       </div>
+      <p class="bridge">Read <em>The Rule of Three</em>? FORGE is where you install it.</p>
       <ul class="ticks">
         <li><b>12</b><span>weeks to install the system, self-paced</span></li>
         <li><b>5</b><span>disciplines — Focus, Objective, Roadmap, Govern, Execute</span></li>
@@ -317,12 +337,28 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <div class="wrap center">
     <span class="eyebrow">Built for your seat</span>
     <h2 style="font-size:2.2rem;margin-top:10px;color:var(--navy)">For CEOs and Operators Ready to Build a Real Business.</h2>
-    <p class="lede">Companies up to roughly $20M in revenue — and the division or business-unit leaders running a P&amp;L inside a larger one.</p>
+    <p class="lede">Built for companies up to roughly $20M in revenue — the window where the operating system installs in twelve weeks, not a twelve-month consulting engagement — and for division or business-unit leaders running a P&amp;L inside a larger company. Running something bigger? <a href="https://app.iclosed.io/e/The8020institute/forge" style="color:var(--blue);font-weight:700">Book a call</a> and we'll point you to the right room.</p>
     <div class="who-grid">
       <div class="who-card"><div class="n">01</div><h4>The Founder-CEO at the Ceiling</h4><p>You built a company that became a job. You're ready to turn it back into a real business — one that doesn't stall the moment you step away.</p></div>
       <div class="who-card"><div class="n">02</div><h4>The Division or Business-Unit Leader</h4><p>You run a P&amp;L inside a larger company. FORGE installs the operating discipline that makes your unit the one that delivers.</p></div>
       <div class="who-card"><div class="n">03</div><h4>The Newly-Seated or Growth-Stage CEO</h4><p>You're scaling toward $20M and want to install the operating system now — before the complexity outruns you.</p></div>
       <div class="who-card"><div class="n">04</div><h4>The Turnaround or Inflection Operator</h4><p>Stalled, or at an inflection point. You don't have time for a 12-month engagement — you need the system and the cadence now.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scorebar" id="scorecard-top">
+  <div class="wrap">
+    <div class="sb-in">
+      <div class="sb-copy">
+        <h3>Does your company run on a system — or on you?</h3>
+        <p>Ten questions. Five minutes. The same Week&nbsp;1 diagnostic every FORGE member completes — free, instant PDF.</p>
+      </div>
+      <form id="scorecardFormTop" class="sb-form" novalidate>
+        <input type="email" id="lmEmailTop" name="email" autocomplete="email" placeholder="Work email" required aria-label="Work email">
+        <button type="submit" class="btn btn-gold" id="lmSubmitTop">Get the Free Scorecard</button>
+      </form>
+      <p id="lmStatusTop" class="sb-status" role="status"></p>
     </div>
   </div>
 </section>
@@ -458,7 +494,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <h2 style="font-size:2.1rem;margin-top:10px;color:var(--navy)">Before You Start</h2>
     <div class="faq-list" style="text-align:left">
       <details open><summary>How long is FORGE?</summary><p>A 12-week guided path through five disciplines, with one capstone artifact per discipline. It's self-paced inside that window — most operators install the core system in the twelve weeks and run the cadence ongoing.</p></details>
-      <details><summary>Who is FORGE for?</summary><p>CEOs and owners of companies up to roughly $20M in revenue, and the division or business-unit leaders running a P&amp;L inside a larger company. If it's time for the business to become a real business — real processes, a real team, a real plan — you're who this is built for.</p></details>
+      <details><summary>Who is FORGE for?</summary><p>CEOs and owners of companies up to roughly $20M in revenue, and the division or business-unit leaders running a P&amp;L inside a larger company. That's the window where the system installs in twelve weeks. If your company is larger, <a href="https://app.iclosed.io/e/The8020institute/forge" style="color:var(--blue);font-weight:700">book a call</a> — the Advisory level or a private engagement is usually the right fit.</p></details>
       <details><summary>What does it cost?</summary><p>Three levels: Essentials at $97/mo, Guided at $497/mo, and Advisory at $4,997/mo (two months free on annual). Same system at every level — the difference is how much live support and coaching you want. See Pricing above.</p></details>
       <details><summary>Is it self-paced or live?</summary><p>The core program is self-paced video plus downloadable templates, structured across 12 weeks. You start where your bottleneck is — the Week 1 diagnostic tells you which discipline to attack first. Guided and Advisory add live Q&amp;A and coaching.</p></details>
       <details><summary>What if I've already done EOS or Traction?</summary><p>Many of our best operators have. FORGE doesn't waste that muscle — it operates at the altitude the middle-market and growth-stage CEO actually needs, with the Rule of Three architecture on top.</p></details>
@@ -584,6 +620,58 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
       if (window.fbq) fbq('trackCustom','LeadIntent',{content_name:name,content_category:'FORGE'});
     });
   });
+
+  // 3b. Mid-page scorecard capture bar (same HubSpot form + Lead event + instant PDF)
+  var lmTop = document.getElementById('scorecardFormTop');
+  if (lmTop){
+    lmTop.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var email = (document.getElementById('lmEmailTop').value||'').trim();
+      var status = document.getElementById('lmStatusTop');
+      var btn = document.getElementById('lmSubmitTop');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        status.textContent = 'Enter a valid email address.';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Sending\u2026';
+      fetch('https://api.hsforms.com/submissions/v3/integration/submit/50279359/e2c63a51-5a04-4a39-b0d3-6f48e0fa9f4b',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({fields:[{name:'email', value:email}], context:{pageUri:location.href, pageName:'FORGE Scorecard Capture Bar'}})
+      }).then(function(r){
+        if (window.fbq) fbq('track','Lead',{content_name:'FORGE CEO Scorecard',content_category:'FORGE'});
+        status.textContent = r.ok ? 'Done \u2014 your download is starting. Check your inbox too.' : 'Your download is starting.';
+      }).catch(function(){
+        status.textContent = 'Your download is starting.';
+      }).finally(function(){
+        btn.disabled = false; btn.textContent = 'Get the Free Scorecard';
+        var a = document.createElement('a');
+        a.href = '/assets/FORGE-CEO-Scorecard.pdf';
+        a.download = 'FORGE-CEO-Scorecard.pdf';
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    });
+  }
+
+  // 5. Ember sparks — subtle ad-to-page continuity in hero and final CTA
+  function seedEmbers(sectionSel, count){
+    var sec = document.querySelector(sectionSel);
+    if (!sec) return;
+    var field = document.createElement('div');
+    field.className = 'ember-field';
+    for (var i=0;i<count;i++){
+      var e = document.createElement('span');
+      e.className = 'ember';
+      var size = 2 + Math.random()*3;
+      e.style.width = size+'px'; e.style.height = size+'px';
+      e.style.left = (55 + Math.random()*43)+'%';
+      e.style.animationDuration = (7 + Math.random()*9)+'s';
+      e.style.animationDelay = (Math.random()*12)+'s';
+      field.appendChild(e);
+    }
+    sec.appendChild(field);
+  }
+  seedEmbers('.hero', 14);
+  seedEmbers('.final', 10);
 
   // 4. Scorecard lead magnet: HubSpot submit -> Meta Lead -> instant PDF download
   var lmForm = document.getElementById('scorecardForm');

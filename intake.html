@@ -816,7 +816,7 @@ function submitToHubSpot(){
   const transcript = QUESTIONS.map((q,i)=>{
     let blk=`${q.kicker}\nQ: ${q.text}\nClosest: ${q.options.find(o=>o.v===answers[i].choice)?.label||'—'}`;
     if(answers[i].anchor) blk+=`\nFigure named: ${answers[i].anchor}`;
-    blk+=`\nIn their words: ${answers[i].text||'(left blank)'}\nRead: ${q.insight[answers[i].choice]||''}`;
+    blk+=`\nIn their words: ${answers[i].text||'(left blank)'}\nRead: ${q.insight[answers[i].choice]?.read||''}\nThe work: ${q.insight[answers[i].choice]?.move||''}`;
     return blk;
   }).join('\n\n');
   const cons = findContradictions();

@@ -16,7 +16,7 @@
 
      >>> INTEGRATION CONFIG — EDIT THESE 3 VALUES BEFORE GOING LIVE <<<
      See the <script> CONFIG block near the bottom of this file:
-        1. ICLOSED_EMBED_URL   — your iClosed scheduler embed link
+        1. BOOKING_URL   — the booking redirect path (/book)
         2. HUBSPOT_PORTAL_ID   — your HubSpot Hub/Portal ID
         3. HUBSPOT_FORM_ID     — the HubSpot form GUID for FORGE intake
         (optional) VIMEO_VIDEO_ID — the overview video id
@@ -317,7 +317,7 @@
     <p class="sub">This is the most important job you've ever taken on, and the whole thing is riding on you. FORGE is the 12-week system that takes your company from a job that's consuming you to a real business — real processes, a real team, and a real plan to reach everything you're after.</p>
     <div class="ctas">
       <a class="btn btn-gold btn-lg" href="/intake.html">Start My Intake</a>
-      <a class="btn btn-ghost btn-lg" href="https://app.iclosed.io/e/The8020institute/forge" target="_blank" rel="noopener">Book My Call</a>
+      <a class="btn btn-ghost btn-lg" href="/book" target="_blank" rel="noopener">Book My Call</a>
       <a class="btn btn-ghost btn-lg" href="#video">Watch the Overview</a>
     </div>
     <div class="meta">
@@ -655,14 +655,8 @@
       <div class="booking" id="bookingPanel">
         <h3>Book Your Fit Call</h3>
         <p class="sub">A focused conversation to confirm fit and walk you through FORGE. Investment is covered on the call.</p>
-        <!-- Guaranteed-working direct link to the iClosed scheduler. Always visible. -->
-        <a class="btn btn-gold" style="width:100%;margin-bottom:16px" href="https://app.iclosed.io/e/The8020institute/forge" target="_blank" rel="noopener">Pick a Time →</a>
-        <!-- iClosed inline widget. The fallback text inside is shown until iClosed's widget.js
-             replaces it with the live calendar (only loads on a published, iClosed-approved domain). -->
-        <div class="iclosed-widget" data-url="https://app.iclosed.io/e/The8020institute/forge" title="FORGE"
-             style="width:100%;min-height:300px;display:flex;align-items:center;justify-content:center;background:var(--cream-soft);border:1px dashed var(--line);border-radius:12px">
-          <span style="color:var(--muted);font-size:.92rem;text-align:center;max-width:34ch;padding:24px">The live calendar appears here once the page is published. Use <b>Pick a Time</b> above to book now.</span>
-        </div>
+        <!-- Direct link to the Calendly scheduler via the /book redirect. -->
+        <a class="btn btn-gold" style="width:100%;margin-bottom:16px" href="/book" target="_blank" rel="noopener">Pick a Time →</a>
       </div>
     </div>
   </div>
@@ -695,7 +689,7 @@
     <p class="lead" style="color:#c4cbdd;margin:18px auto 0">Book the call if you're ready. Take the intake if you want to be sure. Either way, you walk out with the plan to take this business where you've always meant to take it.</p>
     <div class="ctas">
       <a class="btn btn-gold btn-lg" href="/intake.html">Start My Intake</a>
-      <a class="btn btn-ghost btn-lg" href="https://app.iclosed.io/e/The8020institute/forge" target="_blank" rel="noopener">Book My Call</a>
+      <a class="btn btn-ghost btn-lg" href="/book" target="_blank" rel="noopener">Book My Call</a>
       <a class="btn btn-ghost btn-lg" href="#video">Watch the Overview</a>
     </div>
   </div>
@@ -765,9 +759,9 @@
    to touch.
    ================================================================= */
 const CONFIG = {
-  // 1) iClosed scheduler — paste your iClosed embed/scheduling URL.
+  // 1) Booking path — the /book redirect (target lives in vercel.json).
   //    Leave "" to show the placeholder + fallback "Book a Call" button.
-  ICLOSED_EMBED_URL: "https://app.iclosed.io/e/The8020institute/forge",  // FORGE fit-call scheduler
+  BOOKING_URL: "/book",  // FORGE fit-call scheduler
 
   // 2) HubSpot — from your HubSpot form's "Share / Embed" panel.
   //    Region is usually "na1". Leave PORTAL/FORM "" to run in demo mode
@@ -794,22 +788,11 @@ const CONFIG = {
   }
 })();
 
-/* iClosed inline scheduler: only load the widget on the live site, so local/preview
-   views show the clean fallback note instead of a broken embed. The "Pick a Time"
-   button works everywhere regardless. Edit PROD_HOSTS if your domain changes. */
-(function(){
-  const PROD_HOSTS = /(the8020institute\.com)$/i;
-  if(PROD_HOSTS.test(location.hostname)){
-    const s=document.createElement('script');
-    s.src="https://app.iclosed.io/assets/widget.js"; s.async=true; s.type="text/javascript";
-    document.body.appendChild(s);
-  }
-})();
+/* Booking is a direct link to /book (Calendly). No third-party embed. */
 
 /* The on-page quick form was replaced by the dedicated FORGE Intake at /intake. */
 </script>
 
-<!-- iClosed widget.js is loaded conditionally (production hostnames only) by the script above. -->
 
 <!-- Senja Wall of Love — loads the live 80/20 Institute testimonial wall (written + video). -->
 <script async type="text/javascript" src="https://widget.senja.io/widget/cbeae6de-8cfd-4cfe-9f83-dc3e8f119198/platform.js"></script>

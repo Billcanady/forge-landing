@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/book",
+      "destination": "https://calendly.com/billcanady/forge",
+      "permanent": false
+    }
+  ]
+}

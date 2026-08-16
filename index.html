@@ -337,7 +337,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <div class="wrap center">
     <span class="eyebrow">Built for your seat</span>
     <h2 style="font-size:2.2rem;margin-top:10px;color:var(--navy)">For CEOs and Operators Ready to Build a Real Business.</h2>
-    <p class="lede">Built for companies up to roughly $20M in revenue — the window where the operating system installs in twelve weeks, not a twelve-month consulting engagement — and for division or business-unit leaders running a P&amp;L inside a larger company. Running something bigger? <a href="https://app.iclosed.io/e/The8020institute/forge" style="color:var(--blue);font-weight:700">Book a call</a> and we'll point you to the right room.</p>
+    <p class="lede">Built for companies up to roughly $20M in revenue — the window where the operating system installs in twelve weeks, not a twelve-month consulting engagement — and for division or business-unit leaders running a P&amp;L inside a larger company. Running something bigger? <a href="/book" style="color:var(--blue);font-weight:700">Book a call</a> and we'll point you to the right room.</p>
     <div class="who-grid">
       <div class="who-card"><div class="n">01</div><h4>The Founder-CEO at the Ceiling</h4><p>You built a company that became a job. You're ready to turn it back into a real business — one that doesn't stall the moment you step away.</p></div>
       <div class="who-card"><div class="n">02</div><h4>The Division or Business-Unit Leader</h4><p>You run a P&amp;L inside a larger company. FORGE installs the operating discipline that makes your unit the one that delivers.</p></div>
@@ -466,7 +466,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
         <a class="btn btn-navy" href="https://community.the8020institute.com/checkout/forge-advisory">Join Advisory</a>
       </div>
     </div>
-    <p class="foot">Not sure which level fits? <a href="#assessment">Take the assessment</a> — or <a href="https://app.iclosed.io/e/The8020institute/forge">book a call</a> and we'll help you pick.</p>
+    <p class="foot">Not sure which level fits? <a href="#assessment">Take the assessment</a> — or <a href="/book">book a call</a> and we'll help you pick.</p>
   </div>
 </section>
 
@@ -494,7 +494,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <h2 style="font-size:2.1rem;margin-top:10px;color:var(--navy)">Before You Start</h2>
     <div class="faq-list" style="text-align:left">
       <details open><summary>How long is FORGE?</summary><p>A 12-week guided path through five disciplines, with one capstone artifact per discipline. It's self-paced inside that window — most operators install the core system in the twelve weeks and run the cadence ongoing.</p></details>
-      <details><summary>Who is FORGE for?</summary><p>CEOs and owners of companies up to roughly $20M in revenue, and the division or business-unit leaders running a P&amp;L inside a larger company. That's the window where the system installs in twelve weeks. If your company is larger, <a href="https://app.iclosed.io/e/The8020institute/forge" style="color:var(--blue);font-weight:700">book a call</a> — the Advisory level or a private engagement is usually the right fit.</p></details>
+      <details><summary>Who is FORGE for?</summary><p>CEOs and owners of companies up to roughly $20M in revenue, and the division or business-unit leaders running a P&amp;L inside a larger company. That's the window where the system installs in twelve weeks. If your company is larger, <a href="/book" style="color:var(--blue);font-weight:700">book a call</a> — the Advisory level or a private engagement is usually the right fit.</p></details>
       <details><summary>What does it cost?</summary><p>Three levels: Essentials at $97/mo, Guided at $497/mo, and Advisory at $4,997/mo (two months free on annual). Same system at every level — the difference is how much live support and coaching you want. See Pricing above.</p></details>
       <details><summary>Is it self-paced or live?</summary><p>The core program is self-paced video plus downloadable templates, structured across 12 weeks. You start where your bottleneck is — the Week 1 diagnostic tells you which discipline to attack first. Guided and Advisory add live Q&amp;A and coaching.</p></details>
       <details><summary>What if I've already done EOS or Traction?</summary><p>Many of our best operators have. FORGE doesn't waste that muscle — it operates at the altitude the middle-market and growth-stage CEO actually needs, with the Rule of Three architecture on top.</p></details>
@@ -539,7 +539,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <p class="lede" style="color:#bcd0e6">Ready? Join today and start building. Not sure what's right for you, or want to talk it through? Book a call and we'll point you to the right level.</p>
     <div class="cta-row">
       <a class="btn btn-gold" href="#pricing">Start Free 7-Day Trial</a>
-      <a class="btn btn-ghost light" href="https://app.iclosed.io/e/The8020institute/forge">Book a Call</a>
+      <a class="btn btn-ghost light" href="/book">Book a Call</a>
     </div>
   </div>
 </section>
@@ -614,9 +614,9 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   }
 
   // 3. LeadIntent on assessment / book-a-call CTA clicks
-  document.querySelectorAll('a[href*="intake"], a[href*="iclosed.io"]').forEach(function(a){
+  document.querySelectorAll('a[href*="intake"], a[href^="/book"]').forEach(function(a){
     a.addEventListener('click', function(){
-      var name = (a.href.indexOf('iclosed') > -1) ? 'Book a Call' : 'Assessment';
+      var name = (a.href.indexOf('/book') > -1) ? 'Book a Call' : 'Assessment';
       if (window.fbq) fbq('trackCustom','LeadIntent',{content_name:name,content_category:'FORGE'});
     });
   });

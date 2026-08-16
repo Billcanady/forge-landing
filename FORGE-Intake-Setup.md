@@ -2,7 +2,7 @@
 
 **What it is:** a real 5-question diagnostic (Bill's voice, talk-or-type, ~15 min) that produces a
 branded PDF the respondent keeps, captures everything to HubSpot so it comes back to you, and routes
-to your iClosed scheduler. Insights are smart standard copy — no AI keys, consistent every time.
+to your Calendly scheduler. Insights are smart standard copy — no AI keys, consistent every time.
 
 **Files**
 - App: `Landing Page/forge-intake.html`
@@ -34,7 +34,7 @@ The intake captures to HubSpot (portal `82724048` is already set). It just needs
 ## Make it email them + notify you (HubSpot workflow)
 Create a simple HubSpot workflow: **enrollment trigger = form submission "FORGE – Intake."** Then:
 - **Internal email / task to you** — so you see every new intake and can reach out.
-- **Email to the contact** — thank them, include the booking link (`app.iclosed.io/e/The8020institute/forge`),
+- **Email to the contact** — thank them, include the booking link (`/book`),
   and (optionally) their answers via the Message property.
 - The respondent also **downloads the branded PDF on the results screen** immediately — that's the
   primary "cool document." (Emailing the exact generated PDF as an attachment needs a small backend;

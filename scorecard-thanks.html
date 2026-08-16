@@ -103,7 +103,7 @@ fbq('trackCustom','ScorecardThankYou',{content_category:'FORGE'});
         <a class="btn btn-gold" href="https://forge.the8020institute.com/intake.html">Take the Assessment &rarr;</a>
         <a class="btn btn-ghost dark" href="https://forge.the8020institute.com/#pricing">Start Free 7-Day Trial</a>
       </div>
-      <p class="alt">Prefer to talk it through? <a href="https://app.iclosed.io/e/The8020institute/forge">Book a call</a> and we'll point you to the right level.</p>
+      <p class="alt">Prefer to talk it through? <a href="/book">Book a call</a> and we'll point you to the right level.</p>
     </div>
   </div>
 </section>
@@ -118,9 +118,9 @@ fbq('trackCustom','ScorecardThankYou',{content_category:'FORGE'});
   a.download = 'FORGE-CEO-Scorecard.pdf';
   document.body.appendChild(a); a.click(); a.remove();
   // LeadIntent tracking on assessment / call clicks
-  document.querySelectorAll('a[href*="intake"], a[href*="iclosed.io"]').forEach(function(el){
+  document.querySelectorAll('a[href*="intake"], a[href^="/book"]').forEach(function(el){
     el.addEventListener('click', function(){
-      var name = (el.href.indexOf('iclosed') > -1) ? 'Book a Call' : 'Assessment';
+      var name = (el.href.indexOf('/book') > -1) ? 'Book a Call' : 'Assessment';
       if (window.fbq) fbq('trackCustom','LeadIntent',{content_name:name,content_category:'FORGE'});
     });
   });

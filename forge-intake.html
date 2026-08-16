@@ -11,7 +11,7 @@
      A real 5-question diagnostic. Produces a branded PDF, captures to
      HubSpot, and routes to scheduling. Smart standard-copy insights.
 
-     >>> CONFIG is at the bottom of this file (HubSpot form id + iClosed). <<<
+     >>> CONFIG is at the bottom of this file (HubSpot form id + booking path). <<<
      ================================================================= -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -332,7 +332,7 @@ const CONFIG = {
   HUBSPOT_PORTAL_ID: "50279359",   // 80/20 Institute Hub ID
   HUBSPOT_FORM_ID:   "e2c63a51-5a04-4a39-b0d3-6f48e0fa9f4b",  // FORGE - Intake form
   HUBSPOT_REGION:    "na1",
-  ICLOSED_URL:       "https://app.iclosed.io/e/The8020institute/forge"
+  BOOKING_URL:       "/book"
 };
 
 /* ===================== DIAGNOSTIC CONTENT ====================== */
@@ -498,8 +498,8 @@ function finish(){
   contact.company=val('company'); contact.phone=val('phone');
   buildDoc();
   show('resultsScene');
-  document.getElementById('bookBtn').href = CONFIG.ICLOSED_URL;
-  document.getElementById('bookBtn2').href = CONFIG.ICLOSED_URL;
+  document.getElementById('bookBtn').href = CONFIG.BOOKING_URL;
+  document.getElementById('bookBtn2').href = CONFIG.BOOKING_URL;
   submitToHubSpot();
 }
 function val(id){ return document.getElementById(id).value.trim(); }

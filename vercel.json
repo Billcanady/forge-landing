@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/book",
-      "destination": "https://calendly.com/billcanady/forge",
+      "destination": "https://calendly.com/billcanady/forge-fit-call",
       "permanent": false
     }
   ]

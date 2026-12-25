@@ -15,6 +15,8 @@
  * 3. Redeploy. Test with Events Manager → Test Events (add &test_code=TESTXXXX to the URL while testing).
  */
 
+import { createHash, timingSafeEqual } from 'node:crypto';
+
 const PIXEL_ID = '1806244316714896';
 
 const TIER_VALUES = {
@@ -23,9 +25,15 @@ const TIER_VALUES = {
   'forge-advisory': 4997,
 };
 
-async function sha256(value) {
-  const { createHash } = await import('node:crypto');
+function sha256(value) {
   return createHash('sha256').update(String(value).trim().toLowerCase()).digest('hex');
+}
+
+function secretsMatch(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string') return false;
+  const a = createHash('sha256').update(provided).digest();
+  const b = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(a, b);
 }
 
 export default async function handler(req, res) {
@@ -33,9 +41,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'POST only' });
   }
 
-  // Optional shared-secret check
+  // Optional shared-secret check (constant-time comparison)
   const secret = process.env.CIRCLE_WEBHOOK_SECRET;
-  if (secret && req.query.secret !== secret) {
+  const providedSecret = req.headers?.['x-webhook-secret'] || req.query?.secret || '';
+  if (secret && !secretsMatch(String(providedSecret), String(secret))) {
     return res.status(401).json({ error: 'bad secret' });
   }
 
@@ -44,22 +53,33 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'META_CAPI_TOKEN not configured' });
   }
 
+  let body;
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return res.status(400).json({ error: 'invalid JSON body' });
+    }
+  } catch {
+    return res.status(400).json({ error: 'invalid JSON body' });
+  }
+
+  try {
     // Circle Workflow webhooks don't carry a named event field — we encode it in the URL
     // (?event=trial_started). Fall back to body fields for other webhook sources.
-    const eventType = req.query.event || body.event || body.type || 'unknown';
+    const eventType = String(req.query?.event || body.event || body.type || 'unknown').slice(0, 80);
     const data = body.data || body.payload || body;
 
     // Extract member/purchase details defensively across Circle webhook shapes
     const member = data.community_member || data.member || data.user || {};
-    const email = member.email || data.email || null;
-    const name = member.name || '';
+    const email = typeof (member.email || data.email) === 'string'
+      ? (member.email || data.email).trim()
+      : null;
+    const name = typeof member.name === 'string' ? member.name.trim() : '';
     const paywall = data.paywall || data.subscription || data.purchase || {};
     const slugSource = JSON.stringify(data).toLowerCase();
 
     let tier = null;
-    const queryTier = String(req.query.tier || '').toLowerCase();
+    const queryTier = String(req.query?.tier || '').toLowerCase();
     if (TIER_VALUES[queryTier]) tier = queryTier;
     if (!tier) {
       for (const key of Object.keys(TIER_VALUES)) {
@@ -72,11 +92,12 @@ export default async function handler(req, res) {
       else if (slugSource.includes('advisory')) tier = 'forge-advisory';
       else tier = 'forge-essentials';
     }
-    const value = Number(paywall.amount || paywall.price || TIER_VALUES[tier] || 0);
+    const rawValue = Number(paywall.amount ?? paywall.price ?? TIER_VALUES[tier] ?? 0);
+    const value = Number.isFinite(rawValue) && rawValue >= 0 ? rawValue : (TIER_VALUES[tier] || 0);
 
     // Map Circle events to Meta events
     let metaEvent = null;
-    const et = String(eventType).toLowerCase();
+    const et = eventType.toLowerCase();
     if (et.includes('trial')) metaEvent = 'StartTrial';
     else if (et.includes('purchase') || et.includes('subscription') || et.includes('paywall')) metaEvent = 'Purchase';
     else if (et.includes('member') && et.includes('join')) metaEvent = 'CompleteRegistration';
@@ -86,21 +107,25 @@ export default async function handler(req, res) {
     }
 
     const userData = {};
-    if (email) userData.em = [await sha256(email)];
+    const emailHash = email ? sha256(email) : null;
+    if (emailHash) userData.em = [emailHash];
     if (name) {
       const parts = name.split(/\s+/);
-      if (parts[0]) userData.fn = [await sha256(parts[0])];
-      if (parts.length > 1) userData.ln = [await sha256(parts[parts.length - 1])];
+      if (parts[0]) userData.fn = [sha256(parts[0])];
+      if (parts.length > 1) userData.ln = [sha256(parts[parts.length - 1])];
     }
-    userData.client_ip_address = req.headers['x-forwarded-for']?.split(',')[0] || undefined;
+    const forwardedIp = req.headers?.['x-forwarded-for']?.split(',')[0]?.trim();
+    if (forwardedIp) userData.client_ip_address = forwardedIp;
 
+    const safeEventSlug = eventType.replace(/[^a-zA-Z0-9_-]/g, '_');
     const payload = {
+      access_token: token,
       data: [{
         event_name: metaEvent,
         event_time: Math.floor(Date.now() / 1000),
         action_source: 'website',
         event_source_url: 'https://community.the8020institute.com/checkout/' + tier,
-        event_id: `circle-${eventType}-${email || 'anon'}-${Date.now()}`,
+        event_id: `circle-${safeEventSlug}-${emailHash ? emailHash.slice(0, 16) : 'anon'}-${Date.now()}`,
         user_data: userData,
         custom_data: {
           content_name: tier,
@@ -111,19 +136,31 @@ export default async function handler(req, res) {
       }],
     };
 
-    const testCode = req.query.test_code;
-    if (testCode) payload.test_event_code = testCode;
+    const testCode = req.query?.test_code;
+    if (typeof testCode === 'string' && testCode.trim()) {
+      payload.test_event_code = testCode.trim();
+    }
 
     const fbRes = await fetch(
-      `https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${token}`,
-      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+      `https://graph.facebook.com/v21.0/${PIXEL_ID}/events`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
+      }
     );
-    const fbJson = await fbRes.json();
+    const fbJson = await fbRes.json().catch(() => ({}));
 
-    console.log('CAPI relay:', eventType, '->', metaEvent, tier, value, JSON.stringify(fbJson));
+    if (!fbRes.ok) {
+      console.error('CAPI relay upstream failure:', fbRes.status, eventType, metaEvent, tier);
+      return res.status(502).json({ ok: false, error: 'Meta CAPI upstream error', upstream_status: fbRes.status });
+    }
+
+    console.log('CAPI relay:', eventType, '->', metaEvent, tier, value);
     return res.status(200).json({ ok: true, meta_event: metaEvent, meta_response: fbJson });
   } catch (err) {
-    console.error('circle-webhook error', err);
-    return res.status(500).json({ error: String(err) });
+    console.error('circle-webhook error:', err?.name || 'Error');
+    return res.status(500).json({ error: 'Webhook processing failed' });
   }
 }

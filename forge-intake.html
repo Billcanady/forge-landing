@@ -507,7 +507,7 @@ function finish(){
 function val(id){ return document.getElementById(id).value.trim(); }
 function toggleErr(id,on){ document.getElementById(id).style.display = on?'block':'none'; }
 
-function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 function buildDoc(){
   const band = scoreBand();
